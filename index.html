@@ -1,20 +1,280 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080617"><title>A New Year Wish for Grace</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080617">
+<meta name="description" content="A New Year surprise made especially for Grace.">
+<title>A New Year Surprise for Grace</title>
 <style>
-:root{--gold:#f8dc94;--pink:#ff9ecb;--lilac:#d9b5ff}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080617;color:#fff;font-family:Georgia,'Times New Roman',serif}body{overflow-x:hidden}#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.wrap{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:26px 16px;text-align:center}.panel{width:min(100%,540px);padding:34px 22px 38px;border:1px solid #f2d58b55;border-radius:30px;background:radial-gradient(ellipse at 50% 0%,#50305b88,#17112feF 52%,#090819f5 100%);box-shadow:0 22px 100px #000b,0 0 45px #c18ae522;backdrop-filter:blur(10px);animation:appear 1.1s ease both}.hidden{display:none!important}.eyebrow{letter-spacing:.25em;text-transform:uppercase;color:#efd28a;font:10px/1.6 Arial,sans-serif}.intro{font-size:clamp(30px,8vw,46px);line-height:1.15;margin:20px 0 12px;text-shadow:0 0 24px #d8a8ef55}.sub{color:#e2d7e9;font:14px/1.75 Arial,sans-serif}.btn{margin-top:25px;border:1px solid #fff5;border-radius:999px;padding:15px 25px;background:linear-gradient(110deg,#f7d98f,#e7b4db 58%,#c7b5ff);color:#21132c;font-weight:700;font-size:15px;box-shadow:0 7px 32px #d6a7df66;cursor:pointer}.btn:active{transform:scale(.98)}.count{font-size:clamp(112px,32vw,176px);font-weight:bold;color:var(--gold);text-shadow:0 0 35px #f7c96b,0 0 90px #ff78ba;animation:pulse .8s ease-in-out infinite alternate}.hero{font-size:clamp(32px,9vw,55px);line-height:1.08;color:var(--gold);text-shadow:0 0 28px #f4c66a99;margin:0 0 7px}.name{font-size:clamp(42px,11vw,70px);color:#fff;text-shadow:0 0 25px #f48fc8,0 0 50px #d9a5ff88;margin:0 0 5px}.year{font:700 20px Arial,sans-serif;letter-spacing:.38em;color:#f7c8e4;margin:14px 0 20px}.portrait-wrap{position:relative;width:min(74%,290px);margin:20px auto 22px;padding:9px;border-radius:48% 48% 42% 42%;background:linear-gradient(145deg,#fff0b8,#dba6ee,#fff0c4,#a987d7);box-shadow:0 0 0 1px #fff8,0 0 26px #e8b8ff88,0 0 70px #dca8e955;animation:rise 1.5s .2s ease both}.portrait-wrap:before{content:'✦';position:absolute;top:8%;right:-13px;color:#ffe6a6;font-size:25px;text-shadow:0 0 15px #fff;z-index:2}.portrait-wrap:after{content:'✧';position:absolute;bottom:14%;left:-17px;color:#f8bde1;font-size:29px;text-shadow:0 0 15px #fff;z-index:2}.portrait{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:44% 44% 38% 38%;background:radial-gradient(ellipse,#40274d,#100c22 75%);filter:drop-shadow(0 8px 20px #e4b7e755)}.message{font:15px/1.9 Arial,sans-serif;color:#f5edf7;margin:12px auto 0;max-width:410px}.sign{margin-top:23px;color:var(--gold);font-style:italic;font-size:21px;text-shadow:0 0 18px #e7c87966}.tiny{font:10px/1.6 Arial,sans-serif;letter-spacing:.12em;color:#c9b9d3;margin-top:23px}.glowline{height:1px;width:68%;margin:18px auto;background:linear-gradient(90deg,transparent,#f5d48a,#e6aee7,transparent)}@keyframes pulse{to{transform:scale(1.08);filter:brightness(1.4)}}@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(max-width:380px){.panel{padding:28px 17px 32px}.portrait-wrap{width:72%}}
-</style></head><body>
-<canvas id="sky"></canvas><main class="wrap">
-<section class="panel" id="intro"><div class="eyebrow">A little midnight surprise</div><h1 class="intro">A little surprise for someone special...</h1><p class="sub">Take a breath, make a wish, and let the magic begin.</p><button class="btn" id="start">Open your surprise ✨</button></section>
-<section class="panel hidden" id="countPanel"><div class="eyebrow">The new year begins in</div><div class="count" id="count">5</div><div class="sub">Make a wish, Grace…</div></section>
-<section class="panel hidden" id="celebrate"><div class="eyebrow">A brand-new chapter begins</div><h1 class="hero">HAPPY NEW YEAR</h1><h2 class="name">GRACE ♥</h2><div class="year">2027</div><div class="glowline"></div><div class="portrait-wrap"><img class="portrait" src="grace.png" alt="Grace"></div><p class="message">May 2027 bring you peace in your heart, courage for every dream, laughter in ordinary moments, and beautiful surprises when you least expect them. May every step ahead lead you towards happiness and everything good you deserve.</p><p class="sign">You make my world a little more beautiful. Here's to another year of smiles, memories and beautiful moments together. ❤️</p><div class="tiny">A little wish, made just for you.</div></section>
-</main><script>
-const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let W,H,rockets=[],sparks=[],running=false;function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',resize);resize();
-function launch(){let x=Math.random()*innerWidth,y=innerHeight+5,tx=innerWidth*(.12+Math.random()*.76),ty=innerHeight*(.08+Math.random()*.52),h=Math.random()*360;rockets.push({x,y,tx,ty,h,life:0})}function burst(x,y,h){for(let i=0;i<115;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*5.8;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*40,h:h+(Math.random()*45-22),r:1+Math.random()*2.2})}}
-function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);if(running&&Math.random()<.085)launch();rockets=rockets.filter(r=>r.life<1);for(let r of rockets){r.x+=(r.tx-r.x)*.045;r.y+=(r.ty-r.y)*.045;r.life++;ctx.fillStyle=`hsl(${r.h},100%,78%)`;ctx.beginPath();ctx.arc(r.x,r.y,2.5,0,7);ctx.fill();if(Math.hypot(r.x-r.tx,r.y-r.ty)<9){burst(r.x,r.y,r.h);r.life=2}}sparks=sparks.filter(p=>p.life>0);for(let p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/105);ctx.fillStyle=`hsl(${p.h},100%,${60+Math.random()*25}%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(frame)}frame();
-const intro=document.getElementById('intro'),cp=document.getElementById('countPanel'),celebrate=document.getElementById('celebrate'),count=document.getElementById('count');
-// A gentle original chime sequence begins only after her tap, respecting mobile autoplay rules.
-let audioCtx=null;function playChimes(){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();let notes=[523.25,659.25,783.99,659.25,587.33,698.46];notes.forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.48);g.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+i*.48+.08);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.48+.42);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.48);o.stop(audioCtx.currentTime+i*.48+.45)})}catch(e){}}
-document.getElementById('start').addEventListener('click',()=>{playChimes();intro.classList.add('hidden');cp.classList.remove('hidden');let n=5;count.textContent=n;running=true;launch();let timer=setInterval(()=>{n--;if(n>0){count.textContent=n;launch()}else{clearInterval(timer);cp.classList.add('hidden');celebrate.classList.remove('hidden');for(let i=0;i<12;i++)setTimeout(launch,i*210)}},1000)});
-</script></body></html>
+:root{
+  color-scheme:dark;
+  --night:#080617; --night2:#130b27; --gold:#f9df9b; --pink:#f5b7df;
+  --lilac:#d7b7ff; --white:#fff9ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--night);color:var(--white)}
+body{font-family:Georgia,"Times New Roman",serif;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#241439 0%,#100a20 48%,#05040e 100%)}
+button{font:inherit}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.stage{position:fixed;inset:0;z-index:1;display:grid;place-items:center;padding:24px 18px;text-align:center;animation:stageIn 1s ease both}
+.stage[hidden]{display:none}
+.stage-letter{display:block;overflow-y:auto;overscroll-behavior:contain;padding:42px 16px 56px}
+.glass-card{width:min(100%,480px);padding:34px 24px 38px;border:1px solid #f4d99255;border-radius:30px;background:linear-gradient(150deg,#2b1b3dcc,#100c20eF 76%);box-shadow:0 18px 90px #0009,0 0 50px #d9a6ff22;backdrop-filter:blur(10px)}
+.kicker{font:700 10px/1.8 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.intro-title{font-size:clamp(33px,8vw,48px);line-height:1.13;margin:17px 0 12px;text-shadow:0 0 28px #dfa8ff55}
+.intro-copy{max-width:340px;margin:0 auto;color:#e5d9ed;font:14px/1.85 Arial,sans-serif}
+.primary-btn{position:relative;margin-top:25px;padding:15px 27px;border:1px solid #fff8;border-radius:999px;background:linear-gradient(110deg,#f9df9b,#f1b8dd 58%,#cfb3ff);color:#28152f;font:700 14px Arial,sans-serif;box-shadow:0 8px 36px #d9a6ff55;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.primary-btn:active{transform:scale(.97)}
+.primary-btn:focus-visible,.sound-btn:focus-visible{outline:2px solid white;outline-offset:4px}
+.sound-btn{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:14px;border:1px solid #f8e3b766;border-radius:30px;background:#120d25cc;color:#fbe8b5;padding:9px 13px;font:12px Arial,sans-serif;backdrop-filter:blur(8px);cursor:pointer;display:none}
+.sound-btn.visible{display:block}
+.sound-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f6d58b;margin-right:7px;box-shadow:0 0 8px #f6d58b}
+.count-content{width:min(100%,520px);padding:25px 12px}
+.count-number{font-size:clamp(145px,42vw,230px);font-weight:bold;line-height:1;color:#ffedb4;text-shadow:0 0 18px #ffdc8c,0 0 58px #f6a4db,0 0 110px #a98bff;animation:numberPop .92s cubic-bezier(.2,.8,.25,1) both}
+.count-label{margin-top:10px;color:#f3dff4;font:12px/1.8 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.reveal-content{width:min(100%,720px);padding:28px 15px 36px;border-radius:28px;background:radial-gradient(ellipse at center,#09061730 0%,#09061708 68%,transparent 100%);text-shadow:0 3px 18px #090414,0 0 24px #090414}
+.reveal-eyebrow{font:700 11px/1.8 Arial,sans-serif;letter-spacing:.34em;color:#ffe8ae;opacity:0;animation:wordReveal 1s .2s ease forwards}
+.happy-title{margin:15px 0 3px;font-size:clamp(42px,11vw,82px);line-height:1.02;letter-spacing:.015em;color:#ffe7a8;text-shadow:0 0 22px #ffdb8b,0 0 52px #ed9cd7,0 0 84px #c09bff;opacity:0;animation:wordReveal 1.1s .75s ease forwards}
+.grace-title{margin:17px 0 0;font-size:clamp(54px,15vw,100px);line-height:1;color:#fffaff;letter-spacing:.06em;text-shadow:0 0 16px #fff,0 0 36px #fa9fd8,0 0 70px #c69bff;opacity:0;animation:wordReveal 1.1s 1.75s ease forwards}
+.year-title{margin:19px 0 0;font:700 clamp(24px,7vw,36px) Arial,sans-serif;letter-spacing:.48em;padding-left:.48em;color:#f5c9e6;text-shadow:0 0 23px #e99edc;opacity:0;animation:wordReveal 1.1s 2.65s ease forwards}
+.reveal-wish{margin:28px auto 0;max-width:480px;color:#fff7ef;font:14px/1.8 Arial,sans-serif;letter-spacing:.04em;opacity:0;animation:wordReveal 1.2s 3.55s ease forwards}
+.reveal-note{margin-top:20px;color:#f6dba2;font:italic 17px/1.6 Georgia,serif;opacity:0;animation:wordReveal 1.2s 4.3s ease forwards}
+.letter-shell{width:min(100%,560px);margin:0 auto;padding:24px 18px 28px;border:1px solid #f4d99244;border-radius:34px;background:linear-gradient(160deg,#261633d9,#100b20f2 68%,#090716f5);box-shadow:0 20px 90px #0009,0 0 48px #d9a6ff24;backdrop-filter:blur(8px)}
+.letter-kicker{color:#f6dba2;font:700 10px/1.8 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;opacity:0;animation:wordReveal 1s .3s ease forwards}
+.portrait-stage-frame{position:relative;width:min(60vw,240px);margin:16px auto 18px;isolation:isolate;opacity:0;transform:translateY(32px) scale(.91);animation:portraitArrive 1.9s .65s cubic-bezier(.18,.75,.18,1) forwards}
+.portrait-halo{position:absolute;z-index:-1;inset:12% -8% 7%;border-radius:50%;background:radial-gradient(ellipse,#f4c5ef55 0%,#b99aff25 48%,transparent 72%);filter:blur(16px);animation:haloPulse 4.5s 2s ease-in-out infinite alternate}
+.portrait-orbit{position:absolute;z-index:-1;inset:-9px -12px -8px;border:1px solid #f7dba9cc;border-radius:48% 48% 40% 40%;box-shadow:0 0 20px #e9b7ff99,inset 0 0 18px #e9b7ff33;animation:orbitGlow 4s ease-in-out infinite alternate}
+.portrait-img{display:block;width:100%;height:auto;max-height:38vh;object-fit:contain;object-position:center center;filter:drop-shadow(0 10px 22px #d9b4ff66)}
+.photo-spark{position:absolute;color:#ffe9ad;text-shadow:0 0 14px #ffe9ad;animation:twinkle 2.4s ease-in-out infinite alternate}
+.photo-spark.one{right:-18px;top:15%;font-size:25px}.photo-spark.two{left:-20px;bottom:16%;font-size:27px;animation-delay:.8s}.photo-spark.three{right:8%;bottom:-8px;font-size:18px;animation-delay:1.2s}
+.message-heading{margin:10px 0 12px;color:#ffebbd;font-size:clamp(23px,6vw,30px);opacity:0;animation:wordReveal 1s 1.8s ease forwards}
+.message{max-width:440px;margin:0 auto;color:#f7eff8;font:14px/1.78 Arial,sans-serif;opacity:0;animation:wordReveal 1.2s 2.15s ease forwards}
+.sign{max-width:440px;margin:23px auto 0;color:#f9df9b;font:italic clamp(19px,5vw,24px)/1.55 Georgia,serif;text-shadow:0 0 18px #e7c87966;opacity:0;animation:wordReveal 1.2s 2.75s ease forwards}
+.tiny-note{margin-top:24px;color:#d7c5e0;font:10px/1.8 Arial,sans-serif;letter-spacing:.16em;opacity:0;animation:wordReveal 1s 3.5s ease forwards}
+.replay{margin-top:25px;padding:11px 19px;border:1px solid #f6dfa077;border-radius:999px;background:#ffffff0b;color:#f8e3b4;font:12px Arial,sans-serif;cursor:pointer;opacity:0;animation:wordReveal 1s 4s ease forwards}
+@keyframes stageIn{from{opacity:0}to{opacity:1}}
+@keyframes numberPop{0%{opacity:0;transform:scale(.55) rotate(-8deg);filter:blur(9px)}65%{opacity:1;transform:scale(1.08);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes wordReveal{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes portraitArrive{0%{opacity:0;transform:translateY(40px) scale(.82);filter:blur(10px)}70%{opacity:1;transform:translateY(-5px) scale(1.025);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes haloPulse{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.08)}}
+@keyframes orbitGlow{from{box-shadow:0 0 15px #e9b7ff66,inset 0 0 10px #e9b7ff22}to{box-shadow:0 0 30px #f7dba9aa,inset 0 0 20px #e9b7ff55}}
+@keyframes twinkle{from{opacity:.45;transform:scale(.82) rotate(-12deg)}to{opacity:1;transform:scale(1.18) rotate(12deg)}}
+@media(max-width:390px){.glass-card{padding:29px 18px 32px}.letter-shell{padding:27px 16px 30px}.portrait-stage-frame{width:min(60vw,235px)}.portrait-img{max-height:36vh}.message{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<button class="sound-btn" id="soundToggle" type="button" aria-label="Mute background music"><span class="sound-dot"></span><span id="soundLabel">Sound on</span></button>
+
+<section class="stage" id="intro" aria-label="Welcome">
+  <div class="glass-card">
+    <div class="kicker">A little midnight surprise</div>
+    <h1 class="intro-title">A little surprise for someone special...</h1>
+    <p class="intro-copy">Grace, take a breath, make a wish, and let the magic begin. This moment is just for you.</p>
+    <button class="primary-btn" id="startButton" type="button">Open your surprise <span aria-hidden="true">✦</span></button>
+  </div>
+</section>
+
+<section class="stage" id="countdown" hidden aria-label="New Year countdown">
+  <div class="count-content">
+    <div class="kicker">A new beginning is almost here</div>
+    <div class="count-number" id="countNumber" aria-live="assertive">5</div>
+    <div class="count-label">Make a wish, Grace</div>
+  </div>
+</section>
+
+<section class="stage" id="celebration" hidden aria-label="Happy New Year Grace">
+  <div class="reveal-content">
+    <div class="reveal-eyebrow">A brand-new chapter begins</div>
+    <h1 class="happy-title">HAPPY<br>NEW YEAR</h1>
+    <h2 class="grace-title">GRACE <span aria-hidden="true">♥</span></h2>
+    <div class="year-title">2027</div>
+    <p class="reveal-wish">May your year sparkle with joy, open beautiful doors, and give you a thousand reasons to smile.</p>
+    <p class="reveal-note">Tonight, the stars are celebrating you.</p>
+  </div>
+</section>
+
+<section class="stage stage-letter" id="letter" hidden aria-label="A personal New Year message for Grace">
+  <div class="letter-shell">
+    <div class="letter-kicker">And one more thing, Grace...</div>
+    <div class="portrait-stage-frame">
+      <div class="portrait-halo"></div><div class="portrait-orbit"></div>
+      <span class="photo-spark one" aria-hidden="true">✦</span>
+      <span class="photo-spark two" aria-hidden="true">✧</span>
+      <span class="photo-spark three" aria-hidden="true">✧</span>
+      <img class="portrait-img" src="grace.png" alt="Grace" width="1086" height="1448">
+    </div>
+    <h2 class="message-heading">A beautiful year awaits you</h2>
+    <p class="message">May 2027 bring you peace in your heart, courage for every dream, laughter in ordinary moments, and beautiful surprises when you least expect them. May every step ahead lead you towards happiness and everything good you deserve.</p>
+    <p class="sign">You make my world a little more beautiful. Here's to another year of smiles, memories and beautiful moments together. ❤️</p>
+    <div class="tiny-note">A little wish, made just for you.</div>
+    <button class="replay" id="replayButton" type="button">Watch the surprise again ✦</button>
+  </div>
+</section>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const stages = [$('intro'), $('countdown'), $('celebration'), $('letter')];
+  const showStage = (stage) => {
+    stages.forEach((item) => { item.hidden = item !== stage; });
+    if (stage === $('letter')) { $('letter').scrollTop = 0; }
+  };
+
+  // Canvas fireworks: launched only after the countdown, then continue behind the greeting.
+  const canvas = $('sky');
+  const ctx = canvas.getContext('2d');
+  let width = 0, height = 0, dpr = 1;
+  let rockets = [], particles = [], stars = [];
+  let fireworksOn = false, launchTimer = null, raf = 0;
+  const palette = [42, 48, 320, 338, 278, 195, 210, 12];
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth; height = window.innerHeight;
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({length: Math.min(95, Math.round(width / 4))}, () => ({
+      x: Math.random() * width, y: Math.random() * height,
+      r: .35 + Math.random() * 1.15, a: .15 + Math.random() * .55,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+  window.addEventListener('resize', resize, {passive:true}); resize();
+  function burst(x, y, hue) {
+    const amount = 78 + Math.floor(Math.random() * 48);
+    for (let i = 0; i < amount; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.1 + Math.random() * 5.2;
+      particles.push({x, y, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed,
+        life:58 + Math.random()*48, max:106, hue:hue + (Math.random()*34-17),
+        size:.9 + Math.random()*2.2, drag:.982 + Math.random()*.012});
+    }
+  }
+  function launch() {
+    if (rockets.length > 7) return;
+    const x = width * (.12 + Math.random() * .76);
+    const tx = width * (.12 + Math.random() * .76);
+    const ty = height * (.13 + Math.random() * .43);
+    rockets.push({x, y:height+8, oldX:x, oldY:height+8, tx, ty, hue:palette[Math.floor(Math.random()*palette.length)]});
+  }
+  function draw() {
+    ctx.clearRect(0,0,width,height);
+    const now = performance.now() / 1000;
+    for (const s of stars) {
+      ctx.globalAlpha = s.a * (.6 + .4*Math.sin(now*1.4+s.phase));
+      ctx.fillStyle = '#fff3d2'; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    rockets = rockets.filter(r => r.y < height + 20);
+    for (const r of rockets) {
+      r.oldX = r.x; r.oldY = r.y;
+      r.x += (r.tx-r.x)*.052; r.y += (r.ty-r.y)*.052;
+      ctx.strokeStyle = `hsla(${r.hue},100%,78%,.9)`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(r.oldX,r.oldY); ctx.lineTo(r.x,r.y); ctx.stroke();
+      ctx.fillStyle = `hsl(${r.hue},100%,85%)`; ctx.beginPath(); ctx.arc(r.x,r.y,2.1,0,Math.PI*2); ctx.fill();
+      if (Math.hypot(r.tx-r.x,r.ty-r.y) < 8) { burst(r.x,r.y,r.hue); r.y = -100; }
+    }
+    particles = particles.filter(p => p.life > 0);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= p.drag; p.vy *= .992; p.life--;
+      ctx.globalAlpha = Math.max(0, p.life/p.max);
+      ctx.fillStyle = `hsl(${p.hue},100%,${62+Math.random()*20}%)`;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(draw);
+  }
+  draw();
+  function startFireworks(rate=390) {
+    fireworksOn = true;
+    if (launchTimer) clearInterval(launchTimer);
+    launchTimer = setInterval(() => { if (fireworksOn) { launch(); if (Math.random()>.58) setTimeout(launch,150+Math.random()*260); } }, rate);
+    for (let i=0;i<5;i++) setTimeout(launch,i*230);
+  }
+  function softenFireworks() {
+    if (launchTimer) clearInterval(launchTimer);
+    launchTimer = setInterval(() => { if (fireworksOn && Math.random()>.45) launch(); }, 850);
+  }
+  function stopFireworks() { fireworksOn=false; if (launchTimer) clearInterval(launchTimer); launchTimer=null; }
+
+  // Original soft ambient music made with Web Audio. Browsers start it only after Grace taps.
+  let audio = null, master = null, musicLoop = null, melodyLoop = null, muted = false, chordIndex = 0, melodyIndex = 0;
+  const chordProgression = [
+    [261.63,329.63,392.00,493.88],
+    [220.00,261.63,329.63,392.00],
+    [174.61,220.00,261.63,329.63],
+    [196.00,246.94,293.66,392.00]
+  ];
+  const melody = [659.25,783.99,987.77,783.99,587.33,698.46,880.00,698.46,523.25,659.25];
+  function padVoice(freq, time, duration) {
+    const osc = audio.createOscillator(), gain = audio.createGain(), filter = audio.createBiquadFilter();
+    osc.type='sine'; osc.frequency.setValueAtTime(freq,time);
+    filter.type='lowpass'; filter.frequency.value=1300;
+    gain.gain.setValueAtTime(.0001,time);
+    gain.gain.linearRampToValueAtTime(.018,time+1.15);
+    gain.gain.setTargetAtTime(.0001,time+duration-1.0,.45);
+    osc.connect(filter); filter.connect(gain); gain.connect(master);
+    osc.start(time); osc.stop(time+duration+.3);
+  }
+  function bell(freq, level=.035, length=1.25) {
+    if (!audio || !master) return;
+    const t=audio.currentTime, osc=audio.createOscillator(), gain=audio.createGain();
+    osc.type='sine'; osc.frequency.setValueAtTime(freq,t);
+    gain.gain.setValueAtTime(.0001,t); gain.gain.exponentialRampToValueAtTime(level,t+.035);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+length);
+    osc.connect(gain); gain.connect(master); osc.start(t); osc.stop(t+length+.05);
+  }
+  async function startMusic() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!audio) {
+        audio = new AudioCtx(); master = audio.createGain(); master.gain.value=muted?0:.72; master.connect(audio.destination);
+        const playChord = () => {
+          const t=audio.currentTime; const chord=chordProgression[chordIndex++%chordProgression.length];
+          chord.forEach((f,i)=>padVoice(f*(i===0?.5:1),t,4.25));
+        };
+        playChord(); musicLoop=setInterval(playChord,3900);
+        melodyLoop=setInterval(()=>{ if (!muted) bell(melody[melodyIndex++%melody.length],.012,1.8); },850);
+      }
+      if (audio.state==='suspended') await audio.resume();
+    } catch (err) { console.warn('Audio could not start on this browser.',err); }
+  }
+  function toggleSound() {
+    if (!audio || !master) return;
+    muted=!muted;
+    master.gain.setTargetAtTime(muted?0:.72,audio.currentTime,.18);
+    $('soundLabel').textContent=muted?'Sound off':'Sound on';
+    $('soundToggle').setAttribute('aria-label',muted?'Turn background music on':'Mute background music');
+  }
+  $('soundToggle').addEventListener('click',toggleSound);
+
+  let sequenceTimers=[];
+  function clearSequence(){sequenceTimers.forEach(clearTimeout);sequenceTimers=[];}
+  function later(fn,ms){const id=setTimeout(fn,ms);sequenceTimers.push(id);}
+  async function beginSurprise(){
+    clearSequence(); stopFireworks(); particles=[]; rockets=[];
+    await startMusic(); $('soundToggle').classList.add('visible');
+    showStage($('countdown'));
+    let n=5; $('countNumber').textContent=n; bell(523.25,.045,.6);
+    const tick=setInterval(()=>{
+      n--;
+      if(n>0){$('countNumber').textContent=n; const digit=$('countNumber'); digit.style.animation='none'; void digit.offsetWidth; digit.style.animation='numberPop .92s cubic-bezier(.2,.8,.25,1) both'; bell([587.33,659.25,783.99,880][4-n],.045,.6);}
+      else {
+        clearInterval(tick); showStage($('celebration')); startFireworks(330);
+        bell(1046.5,.06,1.5); later(()=>bell(1318.5,.04,1.7),550);
+        later(()=>{ showStage($('letter')); softenFireworks(); },8500);
+      }
+    },1000);
+    sequenceTimers.push(tick);
+  }
+  $('startButton').addEventListener('click',beginSurprise);
+  $('replayButton').addEventListener('click',()=>{ $('soundToggle').classList.add('visible'); beginSurprise(); });
+})();
+</script>
+</body>
+</html>
